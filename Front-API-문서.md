@@ -8,7 +8,7 @@
 
 **보내는 데이터 구조**
 ```
-    userId: string
+{userId: string}
 ```
 
 **받아오길 기대하는 데이터 구조**
