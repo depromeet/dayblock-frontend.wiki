@@ -2,6 +2,7 @@
 
 ## Home
 
+#### 메인 화면 블록 목록
 **method**: `GET`
 
 **url**: `/blocks`
