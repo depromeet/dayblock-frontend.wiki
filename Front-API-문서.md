@@ -2,7 +2,7 @@
 
 ## Home
 
-**methos**: `GET`
+**method**: `GET`
 
 **url**: `/blocks`
 
