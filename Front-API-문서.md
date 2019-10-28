@@ -15,7 +15,7 @@
 [{
    블록 이름:String,
    블록 태그: [String],
-   블록 ID: Numeric or String,
+   블록 ID: Numeric or String,  //Main블록 id는 고정값이였으면 좋겠습니다.
    블록 유형: enum(ex)PERSONAL, TEAM) or boolean (ex) isTeam: true),
    블록 생성 일자: Date,
    블록 멤버: {인원: Numeric, 멤버: [id...] (3명 정도만 보내주면 될 것 같음)}, //
