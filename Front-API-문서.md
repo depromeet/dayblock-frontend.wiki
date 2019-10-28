@@ -68,7 +68,7 @@
 {
    "result": [
       {
-         "block_id": 1, // 선택해 block 데이터를 가져올 때 보낼 블록의 고유 키입니다.
+         "block_id": 1, # 선택해 block 데이터를 가져올 때 보낼 블록의 고유 키입니다.
          "block_title": "skuukzky diary" // 해당 block의 제목입니다.
       },{
          "block_id": "2",
