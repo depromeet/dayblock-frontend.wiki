@@ -50,10 +50,8 @@
 
 ## 블록 목록 Block List
 > user id 값에 해당하는 블록 리스트 목록을 반환합니다.
-### URL
-`/user/<user_id>/blocks/`
-### Method
-`GET`
+* **URL** `/user/<user_id>/blocks/`
+* **Method** `GET`
 
 ### Header
 | Headers Key | Headers Value    | 설명                      | Required |
@@ -88,10 +86,8 @@
 
 ## 블록 내 할일 목록 Task List
 > block id 값에 해당하는 Task의 리스트 목록을 반환합니다.
-* URL
-`/blocks/<block_id>/tasks`
-* Method
-`GET`
+* **URL** `/blocks/<block_id>/tasks`
+* **Method** `GET`
 
 ### Header
 | Headers Key | Headers Value    | 설명                      | Required |
@@ -185,10 +181,8 @@
 
 ## 블록 내 할일 추가하기 Add Task
 > block에 task(진행상황 구분)를 추가합니다.
-### URL
-`/tasks`
-### Method
-`POST`
+* **URL** `/tasks`
+* **Method** `POST`
 ### Header
 | Headers Key | Headers Value    | 설명                      | Required |
 |------------ |----------------- |------------------------- |--------- |
