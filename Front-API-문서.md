@@ -45,7 +45,6 @@
 ```
 {result: "SUCCESS"}
 ```
-
 ---
 # Schedule
 ---
@@ -64,11 +63,11 @@
 ### Success Response
 * HTTP Status code `200`
 #### Content
-```json
+```
 {
    "result": [
       {
-         "block_id": 1, # 선택해 block 데이터를 가져올 때 보낼 블록의 고유 키입니다.
+         "block_id": 1, // 선택해 block 데이터를 가져올 때 보낼 블록의 고유 키입니다.
          "block_title": "skuukzky diary" // 해당 block의 제목입니다.
       },{
          "block_id": "2",
@@ -81,7 +80,7 @@
 ### Error Response
 * HTTP Status code `404`
 #### Content
-```json
+```
 {
    "detail": "Not found."
 }
@@ -104,7 +103,7 @@
 `200`
 #### Content
 
-```json
+```
 {
    "result": [
       // 첫번째 요소는 block 정보
@@ -178,7 +177,7 @@
 ### Error Response
 * HTTP Status code `404`
 #### Content
-```json
+```
 {
    "detail": "Not found."
 }
@@ -208,7 +207,7 @@
 ### Success Response
 * HTTP Status code `200`
 #### Content
-```json
+```
 {
    "result": 
       {  // 새로 추가한 task를 반환해줍니다.
@@ -223,7 +222,7 @@
 ### Error Response
 * HTTP Status code `400`
 #### Content
-```json
+```
    // 필드를 입력하지 않았을 경우
    {
       "block_id": [
@@ -237,14 +236,14 @@
       ]
    }
 ```
-```json
+```
    // 로그인하지 않은 유저가 접근했을 경우 (토큰이 없는 경우)
    {
       "detail": "You do not have permission to perform this action."
    }
 ```
 * HTTP Status code `401 Unauthorized`
-```json
+```
    // 권한없는 다른 유저가 접근했을 경우 (토큰이 일치하지 않는 경우)
    {
       "detail": "Invalid token."
