@@ -44,7 +44,7 @@
 **받아오길 기대하는 데이터 구조**
 ```
 {result: "SUCCESS"}
-n```
+```
 
 # Schedule
 
@@ -109,7 +109,8 @@ n```
 `200`
 #### Content
 
-```json
+
+```
 {
    "result": {
       // 첫번째 요소는 block 정보
