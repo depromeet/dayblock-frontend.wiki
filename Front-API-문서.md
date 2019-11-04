@@ -44,7 +44,7 @@
 **받아오길 기대하는 데이터 구조**
 ```
 {result: "SUCCESS"}
-```
+n```
 
 # Schedule
 
@@ -84,88 +84,101 @@
 }
 ```
 
-## 블록 내 할일 목록 Task List
-> block id 값에 해당하는 Task의 리스트 목록을 반환합니다.
-* **URL** `/blocks/<block_id>/tasks`
-* **Method** `GET`
+# Schedule + Kanban
+- getBlock 날짜별로 블록과 태스크들을 받아오는 API
+- updateTime 태스크의 스케줄 변경시 시간만 수정하는 API
+- Edit / Delete / Add task API(3종)
+- chgeOrder 칸반 이동시 정렬된 위치(순서) 정보를 보내주는 API
 
+## 블록 내 할일 목록 Task List
+> 오늘 날짜에 해당하는 Task의 리스트 목록을 반환합니다.
+* **URL** `/tasks/
+
+* **Method** `POST`
 ### Header
 | Headers Key | Headers Value    | 설명                      | Required |
 |------------ |----------------- |------------------------- |--------- |
 | Auth        | JWT 123*\*\*** | 로그인으로 받은 Token 값 입력 | True      |
+### Data Params
+| Key      | Description        | Value                                         | Type     | Required |
+|--------- |--------------------|---------------------------------------------- |--------- |--------- |
+| date     | 받아올 할일의 날짜     | 2019.03.03                                     | String   | True     |
 
 ### Success Response
 * HTTP Status code
 `200`
 #### Content
 
-```
+```json
 {
-   "result": [
+   "result": {
       // 첫번째 요소는 block 정보
-      {
+      "block_info": {
          "block_id": 1,
          "block_title": "skuukzky diary",
-         "block_type": 1 // 1 = 개인 블록, 2 = 팀 블록
+         "block_type": 1, // 1 = 개인 블록, 2 = 팀 블록(팀블록은 추후개발)
+         "block_date": "2019.11.09",
       },
-      // 두번째 요소는 Backlog(idx 1)
-      [
+      "Todo": [
          {      
             "task_id": 1,
-            "priority": "High Priority",
+            "task_type":1, // 0 = DONE, 1 = TODO, 2 = URGENCY
+            "order": 0, // 0,1,2 순(array의 index와 동일하지만 별도로 관리)
             "note": "Research and strategy for upcoming projects.",
-            // "comment_count": 1, 개인 블록은 코멘트 count가 어떻게 되어야 하지?
-            "isAttachment": false, // 개인 블록은 멤버 리스트 없이 끝.
-         },{
-            "task_id": 2,
-            "priority": "Med Priority",
-            "note": "Account profile flow diagrams.",
-            "comment_count": 1,
-            "isAttachment": true,
-            "member_list": [ // 팀블록의 경우 멤버 리스트를 추가로 보내줌.
-               {
-                  "member_name": "skuukzky",
-                  "member_img": "http://localhost:8080/static/placeholder/placeholder_member.png"
-               }, {
-                  "member_name": "minjung0139",
-                  "member_img": "http://localhost:8080/static/placeholder/placeholder_member.png"
-               },
-               ...
+            "memo": [
+               "1차 수정 완료",
+               "최종 제출본 완료",
+               "(진짜) 최종 제출본 완료 - 변경없음",
+               "2019.11.03(진짜진짜) 최종 제출본 완료"
             ],
+            "date": "2019.11.09",
+            "start_time": "11:30",
+            "end_time": "13:00",
+         },
+         {      
+            "task_id": 2,
+            "task_type":1,
+            "order": 1,
+            "note": "Research and strategy for upcoming projects.",
+            "memo": ["11월 9일 발표 PPT", ...],
+            "date": "2019.11.09",
+            "start_time": "", // 24HR, 시간이 지정되지 않은 task는 time이 빈 값으로 옴
+            "end_time": "", // start 시간이 있으면 end도 있어야 하며, 둘 중 하나만 있는 경우는 없음
+         },
+         {      
+            "task_id": 5,
+            "task_type":1,
+            "order": 2,
+            "note": "Research and strategy for upcoming projects.",
+            "memo": ["나는 오늘도 눈물을 흘린다...", ...],
+            "date": "2019.11.09",
+            "start_time": "",
+            "end_time": "",
          },
       ],
-      // 세번째 요소는 In Progress(idx 2)
-      [
-         {
-            "task_id": 1,
-            "priority": "High Priority",
+      "Urgency": [
+         {      
+            "task_id": 6,
+            "task_type":2,
+            "order": 0,
             "note": "Research and strategy for upcoming projects.",
-            "comment_count": 1,
-            "isAttachment": false,
+            "memo": ["11월 9일 발표 PPT", ...],
+            "date": "2019.11.09",
+            "start_time": "",
+            "end_time": "",
          },
-         ...
       ],
-      // 네번째 요소는 Review (idx 3)
-      [
-         {
-            "task_id": 1,
-            "priority": "High Priority",
+      "Done": [
+         {      
+            "task_id": 6,
+            "task_type":0,
+            "order": 0,
             "note": "Research and strategy for upcoming projects.",
-            "comment_count": 1,
-            "isAttachment": false,
+            "memo": ["11월 9일 발표 PPT", ...],
+            "date": "2019.11.09",
+            "start_time": "",
+            "end_time": "",
          },
-         ...
-      ],
-      // 다섯번째 요소는 Complete (idx 4)
-      [
-         {
-            "task_id": 1,
-            "priority": "High Priority",
-            "note": "Research and strategy for upcoming projects.",
-            "comment_count": 1,
-            "isAttachment": false,
-         },
-         ...
       ]
    ]
 }
@@ -178,6 +191,7 @@
    "detail": "Not found."
 }
 ```
+
 
 ## 블록 내 할일 추가하기 Add Task
 > block에 task(진행상황 구분)를 추가합니다.
